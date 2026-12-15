@@ -1,5 +1,5 @@
 # roadrunner
-This repository contains code for recreating figures in:
+This repository contains code for reproducing figures in:
 
 Dallmann CJ, Mukthar Iqbal F, Liebscher S, Erginkaya M, Liessem S, Sauer EL, Soyka H, Cascino-Milani F, Goldammer J, Ito K, Ache JM (2026): A dedicated brain circuit controls forward walking in _Drosophila_. bioRxiv. https://doi.org/10.64898/2026.01.04.697356
 
