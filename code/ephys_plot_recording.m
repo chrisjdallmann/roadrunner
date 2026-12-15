@@ -5,7 +5,7 @@
 
 % Author: Chris J. Dallmann 
 % Affiliation: University of Wuerzburg
-% Last revision: 04-January-2026
+% Last revision: 07-December-2026
 
 % ------------- BEGIN CODE -------------
 
@@ -13,16 +13,15 @@ clear
 clc
  
 % Settings
-dataset = 'treadmill_ephys_rrn_gfp_pushing.mat';
-recording = 1;
+dataset = 'treadmill_ephys_rrn_gfp_walking.mat';
+recording = 13;
 
 % Load data
 load(['..\data\',dataset])
-
-% Plot data
-f = figure;
 disp(data(recording).experiment)
 
+% Plot time series
+f = figure;
 if contains(dataset,'walking')
     n_panels = 5;
 elseif contains(dataset,'flight')
@@ -92,5 +91,48 @@ if contains(dataset,'walking')
     linkaxes([s1,s2,s3,s4,s5],'x')
 end
 
-%zoom_in = [280,340];
+%zoom_in = [300,333];
 %set(s1,'xlim',zoom_in)
+
+
+% Calculate trajectory 
+sampling_rate = 50; % Hz
+x = data(recording).forward_velocity(:) / sampling_rate; % mm per frame
+y = data(recording).lateral_velocity(:) / sampling_rate; % mm per frame
+z = deg2rad(data(recording).angular_velocity(:)) / sampling_rate; % rad per frame
+
+heading = [0; cumsum(z)]; % Heading at frame start (n+1)
+heading_mid = heading(1:end-1) + z/2; % Heading at the middle of each frame
+
+dx = x .* cos(heading_mid) - y .* sin(heading_mid);
+dy = x .* sin(heading_mid) + y .* cos(heading_mid);
+
+x = [0; cumsum(dx)];
+y = [0; cumsum(dy)];
+
+time_ephys = data(recording).time_ephys;
+time_treadmill = data(recording).time_treadmill;
+rate = spline(time_ephys, data(recording).spike_rate, time_treadmill);
+
+% Plot trajectory color-coded by spike rate 
+start_time = 1; % s
+end_time = 121; % s
+
+win = find(time_treadmill>=start_time,1,'first'):find(time_treadmill>=end_time,1,'first');
+xs = x(1:end-1); 
+ys = y(1:end-1);
+xs = xs(win); xs = xs-xs(1);
+ys = ys(win); ys = ys-ys(1);
+z = zeros(size(xs));
+rate = rate(win);
+
+figure
+hold on
+scatter(-ys, xs, 8, rate, 'filled')
+axis equal; view(2); 
+cb = colorbar;  cb.Label.String = 'Spike rate (Hz)';
+set(gca,'color','w')
+clim([0 max(rate)]);
+tick = 1:10*sampling_rate:numel(xs); % Indicate every 10 s
+plot(-ys(tick), xs(tick), 'k.', 'MarkerSize', 12)
+set(gca,'Color','none')
