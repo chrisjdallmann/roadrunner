@@ -5,7 +5,7 @@
 
 % Author: Chris J. Dallmann 
 % Affiliation: University of Wuerzburg
-% Last revision: 04-January-2026
+% Last revision: 28-November-2026
 
 % ------------- BEGIN CODE -------------
 
@@ -14,6 +14,7 @@ clc
 
 % Settings
 dataset = 'treadmill_ephys_rrn_gfp_walking.mat';
+treadmill_parameter_name = 'angular_speed';
 
 % Load data
 load(['..\data\',dataset])
@@ -33,7 +34,17 @@ upper_speed = [];
 lower_spike_rate = [];
 upper_spike_rate = [];
 speed_kde = [];
-
+if strcmp(treadmill_parameter_name,'translational_speed')
+   bins = -5:0.01:25;
+   bin_width = 0.1;
+elseif strcmp(treadmill_parameter_name,'angular_speed')
+   bins = -5:1:350;
+   bin_width = 1;
+elseif strcmp(treadmill_parameter_name,'angular_velocity')
+   bins = -350:1:350;
+   bin_width = 1;
+end
+end
 
 % Loop over animals
 for n_animal = 1:numel(unique(animal_ids))
@@ -50,7 +61,7 @@ for n_animal = 1:numel(unique(animal_ids))
         recording = find(animal_ids==animal_id & trials==trials_animal(n_trial));
 
         % Get data
-        speed = data(recording).translational_speed;
+        speed = data(recording).(treadmill_parameter_name);
         movement = data(recording).movement;
         spike_rate =  data(recording).spike_rate;
 
@@ -75,8 +86,9 @@ for n_animal = 1:numel(unique(animal_ids))
     lower_spike_rate = [lower_spike_rate, mean(spike_rate_animal(speed_animal<lower_speed(n_animal)))];
     upper_spike_rate = [upper_spike_rate, mean(spike_rate_animal(speed_animal>upper_speed(n_animal)))];
 
+
     % Compute KDE for speed
-    [f,xi,bw] = ksdensity(speed_animal, -5:0.01:25, 'Bandwidth', 0.1);  
+    [f,xi,bw] = ksdensity(speed_animal, bins, 'Bandwidth', bin_width);  
     speed_kde = [speed_kde, f'];
 end
 
@@ -91,7 +103,7 @@ for n_animal = 1:numel(unique(animal_ids))
     animal_index = sort_index(n_animal);
     subplot(length(sort_index), 1, n_animal)
     hold on
-    plot(-5:0.01:25, speed_kde(:,animal_index), 'k')
+    plot(bins, speed_kde(:,animal_index), 'k')
     plot([lower_speed(animal_index),lower_speed(animal_index)], [0,max(max(speed_kde))], 'k')
     plot([upper_speed(animal_index),upper_speed(animal_index)], [0,max(max(speed_kde))], 'k')
     hold off
@@ -99,7 +111,7 @@ for n_animal = 1:numel(unique(animal_ids))
     if n_animal < length(sort_index)
         axis off
     else
-        xlabel('Speed (mm/s)')
+        xlabel('Speed')
         ylabel('KDE')
         set(gca,'ytick',0:1)
     end
