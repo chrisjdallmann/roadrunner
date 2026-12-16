@@ -3,7 +3,7 @@ This document describes how to recreate the figures in Dallmann et al. (2026) [h
 
 Data generated for this study will be available on Zenodo: [DOI to be added]. Download and extract it into the parallel folder `../data/`.
 
-For connectome analyses, we used the datasets FAFB (783), BANC (888), MCNS (1.0), and MANC (1.2.1). Data were downloaded in November 2026 from https://codex.flywire.ai/api/download/. For each dataset, download the files described in `connectome_standardize_datasets.ipynb` and then run the script. It standardizes connectivity data and metadata across datasets, so the same analysis code runs on all of them. It writes `*_connections.csv` and `*_metadata.csv` for each dataset, which should go into `../data/`.  
+For connectome analyses, we used the datasets FAFB (version 783), BANC (version 888), MCNS (version 1.0), and MANC (version 1.2.1). Data were downloaded in November 2026 from https://codex.flywire.ai/api/download/. For each dataset, download the files described in `connectome_standardize_datasets.ipynb` and then run the script. It standardizes connectivity data and metadata across datasets, so the same analysis code runs on all of them. It writes `*_connections.csv` and `*_metadata.csv` for each dataset, which should go into `../data/`.  
 
 For notebooks where specific cells are referenced, first run the cells at the top of the notebook that import libraries, define functions, and set general parameters (e.g., `data_dir`, `sampling_rate`). All other notebooks and MATLAB scripts can be run in full.
 
