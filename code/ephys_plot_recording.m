@@ -5,7 +5,7 @@
 
 % Author: Chris J. Dallmann 
 % Affiliation: University of Wuerzburg
-% Last revision: 07-December-2026
+% Last revision: 16-December-2026
 
 % ------------- BEGIN CODE -------------
 
@@ -91,7 +91,7 @@ if contains(dataset,'walking')
     linkaxes([s1,s2,s3,s4,s5],'x')
 end
 
-%zoom_in = [300,333];
+zoom_in = [300,333];
 %set(s1,'xlim',zoom_in)
 
 

@@ -507,7 +507,8 @@ The figure shows 35-105 s.
 Figure 5a: Run `behavior_transition_analysis.ipynb`. In cell `Plot mean probability`, set `behavior_before = "resting"`, `behavior_before = "grooming"`, or `behavior_before = "flight"`. 
 
 
-Figure 5c: Run `gap-crossing_analysis.ipynb`. In cell `Plot probability of behavior per phase`, set `dataset = "gap_empty_cschrimson.csv"`, `dataset = "gap_rrn_cschrimson.csv"`, or `dataset = "gap_mdn_cschrimson.csv"`.
+Figure 5c: Run `gap-crossing_analysis.ipynb`. In cell `Plot probability of behavior per phase`, set `dataset = "gap_empty_cschrimson.csv"`, `dataset = "gap_rrn_cschrimson.csv"`, or `dataset = "gap_mdn_cschrimson.csv"`. 
+For sample sizes, run cell `Display sample size`.
 
 
 Figure 5d: Same as Figure 5c. Probability is shown in cell `Compute mean probability to cross during phases 1-3`.
@@ -523,4 +524,4 @@ Supplementary Figure 5a: Same as Figure 5c.
 Supplementary Figure 5b: In `gap-crossing_analysis.ipynb`, run cell `Plot body lengths`.
 
 
-Supplementary Figure 5c: In `gap-crossing_analysis.ipynb`, run cell `Plot latency to move`.
+Supplementary Figure 5c: In `gap-crossing_analysis.ipynb`, run cell `Plot latency to move` with `per_trial = False`.

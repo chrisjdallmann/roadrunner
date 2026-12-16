@@ -5,7 +5,7 @@
 
 % Author: Chris J. Dallmann 
 % Affiliation: University of Wuerzburg
-% Last revision: 04-January-2026
+% Last revision: 16-December-2026
 
 % ------------- BEGIN CODE -------------
 
@@ -13,15 +13,15 @@ clear
 clc
 
 % Settings 
-dataset = 'treadmill_ephys_rrn_gfp_walking.mat';
+dataset = 'treadmill_ephys_rrn_gfp_flight.mat';
 n_transitions_min = 3;
 transition_type = 'onset';
-parameter_name = 'membrane_potential_smoothed'; 
+parameter_name = 'spike_rate'; 
 parameter_source = 'ephys'; % 'ephys', 'treadmill'
 pre_window = 1; % Seconds
-post_window = 1; % Seconds
+post_window = 5; % Seconds
 plot_type = 'time_series'; % 'mean', 'time_series'
-subtract_baseline = true;
+subtract_baseline = false;
 baseline_win = 0.5; % Seconds, from beginning of pre_window
 
 % Load data
@@ -127,7 +127,7 @@ for n_animal = 1:numel(unique_animal_ids)
     % Store animal data 
     if size(parameter_animal,2) >= n_transitions_min   
         % Display number of transitions 
-        display(['Animal ',num2str(animal_id),': ',num2str(size(parameter_animal,2))])
+        display(['Animal ',num2str(animal_id),': ',num2str(size(parameter_animal,2)), ' trials'])
 
         if strcmp(parameter_name,'spike_events')
             parameter_all = [parameter_all, parameter_animal];
