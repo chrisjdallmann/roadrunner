@@ -77,7 +77,7 @@ The mat-files contain a struct array with one element per recording and a combin
 - `animal_id`: Animal identifier.
 - `trial`: Trial number.
 - `membrane_potential`: Membrane potential in millivolts. 
-- `spike_events`: Indices of detected spikes in `time_ephys`.
+- `spike_events`: Binary vector that is 1 at detected spikes.
 - `spike_rate`: Spike rate in Hz. 
 - `time_ephys`: Time vector for electrophysiology data in seconds. Sampling rate is 20000 Hz. 
 - `movement`: Binary variable indicating whether animal was moving (walking, pushing, or flying).
