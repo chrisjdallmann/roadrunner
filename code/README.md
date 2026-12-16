@@ -237,7 +237,7 @@ target_class = "consensus_dns"
 Use combinations of `consensus_dns` and `turning_dns` as `source_class` and `target_class`. Connection weights are stored in `df`. Run script again with `connectome = "banc_v888"`. 
 
 
-Figure 2i: Run `connectome_plot_neurons.ipynb`. Set `neurons_to_plot = "DN_leg_cluster"` or `neurons_to_plot = "DN_Tct_cluster"`. For images of the brain, set `connectome = "fafb_v783"`. For images of the VNC, set `connectome = "manc_v121"`. Querying MANC skeletons requires an authentication token from https://neuprint.janelia.org/account (enter your token in cell `Get neuron meshes and neuropil mesh`).
+Figure 2i: Run `connectome_plot_neurons.ipynb`. Set `neurons_to_plot = "DN_leg_cluster"` or `neurons_to_plot = "DN_Tct_cluster"`. For images of the brain, set `connectome = "fafb_v783"`. For images of the VNC, set `connectome = "manc_v121"`. Querying MANC skeletons requires an authentication token from https://neuprint.janelia.org/account (enter your token in cell `Settings`).
 
 
 ## Supplementary Figure 2
