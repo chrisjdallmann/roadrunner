@@ -17,7 +17,8 @@ Connectome data can be downloaded as described in `../code/README.md`.
 - `arena_rrn_sparc_cschrimson.csv`: Optogenetic activation of RRN>SPARC2-CsChrimson flies. 
 - `treadmill_rrn_cschrimson_walking_initiation.csv`: Optogenetic activation of tethered resting RRN>CsChrimson flies. 
 - `treadmill_rrn_cschrimson_walking_initiation_control.csv`: Spontaneous walking initiation of tethered RRN>CsChrimson flies.
-- `treadmill_rrn_cschrimson_transitions.csv`: Optogenetic activation of tethered resting, walking, grooming, and flying RRN>CsChrimson flies.                             
+- `treadmill_rrn_cschrimson_transitions.csv`: Optogenetic activation of tethered resting, walking, grooming, and flying RRN>CsChrimson flies.  
+`arena_*` data were recorded at 20 Hz, `treadmill_*` data at 300 Hz.                            
 
 ### Variables
 The csv-files contain a combination of the following columns:
@@ -47,6 +48,7 @@ The csv-files contain a combination of the following columns:
 ### Files
 - `treadmill_rrn_p2x2.csv`: Chemogenetic activation (ATP application) of tethered RRN>P2X2 flies.
 - `treadmill_rrn_p2x2_control.csv`: ATP application in tethered RRN>GFP control flies.
+Data were recorded at 50 Hz. 
 
 ### Variables
 The csv-files contain the following columns:
@@ -64,6 +66,7 @@ The csv-files contain the following columns:
 - `treadmill_ephys_rrn_gfp_walking.mat`: Patch-clamp recordings of tethered walking RRN>GFP flies.  
 - `treadmill_ephys_rrn_gfp_pushing.mat`: Patch-clamp recordings of tethered pushing RRN>GFP flies. 
 - `treadmill_ephys_rrn_gfp_flight.mat`: Patch-clamp recordings of tethered flying RRN>GFP flies.  
+Electrophysiology data were recorded at 20000 Hz, behavior data at 50 Hz.       
 
 ### Variables
 The mat-files contain a struct array with one element per recording and a combination of the following fields:
@@ -89,6 +92,7 @@ The mat-files contain a struct array with one element per recording and a combin
 - `gap_rrn_cschrimson.csv`: Optogenetic activation of RRN>CsChrimson flies in the gap-crossing assay. 
 - `gap_empty_cschrimson.csv`: Optogenetic activation of empty>CsChrimson flies in the gap-crossing assay. 
 - `gap_mdn_cschrimson.csv`: Optogenetic activation of MDN>CsChrimson flies in the gap-crossing assay. 
+Data were recorded at 150 Hz. 
 
 ### Variables
 The csv-files contain a combination of the following columns:
