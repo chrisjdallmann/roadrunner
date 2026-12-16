@@ -5,7 +5,7 @@
 
 % Author: Chris J. Dallmann 
 % Affiliation: University of Wuerzburg
-% Last revision: 04-January-2026
+% Last revision: 16-December-2026
 
 % ------------- BEGIN CODE -------------
 
@@ -19,7 +19,7 @@ treadmill_parameter_name = 'translational_speed';
 correlation_window = 3; % Seconds
 
 % Load data
-load(['..\data\',dataset])
+load(fullfile('..','data',dataset))
 
 % Initialize variables
 sampling_rate_ephys = 20000; % Hz 

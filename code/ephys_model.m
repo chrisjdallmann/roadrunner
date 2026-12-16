@@ -19,7 +19,7 @@ n_blocks = 5;
 ephys_shift = 0.1; % s
 
 % Load data
-%load(['..\data\',dataset])
+load(fullfile('..','data',dataset))
 
 % Initialize variables
 sampling_rate_ephys = 20000; % Hz 

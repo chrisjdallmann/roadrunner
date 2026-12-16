@@ -17,7 +17,7 @@ dataset = 'treadmill_ephys_rrn_gfp_walking.mat';
 parameter_name = 'spike_rate';
 
 % Load data
-load(['..\data\',dataset])
+load(fullfile('..','data',dataset))
 
 % Initialize variables
 sampling_rate_ephys = 20000;

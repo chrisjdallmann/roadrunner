@@ -17,7 +17,7 @@ dataset = 'treadmill_ephys_rrn_gfp_walking.mat';
 recording = 13;
 
 % Load data
-load(['..\data\',dataset])
+load(fullfile('..','data',dataset))
 disp(data(recording).experiment)
 
 % Plot time series

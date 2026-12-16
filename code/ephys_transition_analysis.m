@@ -25,7 +25,7 @@ subtract_baseline = false;
 baseline_win = 0.5; % Seconds, from beginning of pre_window
 
 % Load data
-load(['..\data\',dataset])
+load(fullfile('..','data',dataset))
 
 % Initialize variables
 sampling_rate_ephys = 20000; % Hz 

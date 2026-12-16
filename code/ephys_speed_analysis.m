@@ -14,10 +14,10 @@ clc
 
 % Settings
 dataset = 'treadmill_ephys_rrn_gfp_walking.mat';
-treadmill_parameter_name = 'angular_speed';
+treadmill_parameter_name = 'translational_speed';
 
 % Load data
-load(['..\data\',dataset])
+load(fullfile('..','data',dataset))
 
 % Initialize variables
 recordings = 1:numel(data);
@@ -43,7 +43,6 @@ elseif strcmp(treadmill_parameter_name,'angular_speed')
 elseif strcmp(treadmill_parameter_name,'angular_velocity')
    bins = -350:1:350;
    bin_width = 1;
-end
 end
 
 % Loop over animals
