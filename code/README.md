@@ -58,7 +58,7 @@ animal_sex = ["female","male"]
 Run cell again with `dataset = "arena_empty_cschrimson_sinusoidal.csv"` and `color = "#000000"`. 
 
 
-Figure 1h: In `walking_initiation_analysis.ipynb`, run cell `Plot swing phases of a specific trial` with these settings:
+Figure 1h: In `treadmill_walking_initiation_analysis.ipynb`, run cell `Plot swing phases of a specific trial` with these settings:
 ```
 dataset = "treadmill_rrn_cschrimson_walking_initiation.csv"
 parameter_name = "forward_velocity"
@@ -66,7 +66,7 @@ animal_id = 3
 trial = 4
 ```
 
-Figure 1i-j: In `walking_initiation_analysis.ipynb`, first run cell `Compute latency and probability of swing phases` with these settings:
+Figure 1i-j: In `treadmill_walking_initiation_analysis.ipynb`, first run cell `Compute latency and probability of swing phases` with these settings:
 ```
 dataset = "treadmill_rrn_cschrimson_walking_initiation.csv"
 color = "#00AEEF"
@@ -218,7 +218,7 @@ See output of cell `Plot distribution of shared output`. For RRN, set `data_to_p
 
 
 Figure 2f: Same as Figure 2d. See output of cell `Plot all-to-all connectivity matrix`. 
-For the FAFB connectome, the number of output synapses of descending neurons in the brain is adjusted to the total number of output synapses that descending neurons make in the brain and nerve cord, estimated from the BANC dataset using `banc_dn_outputs.ipynb`. 
+For the FAFB connectome, the number of output synapses of descending neurons in the brain is adjusted to the total number of output synapses that descending neurons make in the brain and nerve cord, estimated from the BANC dataset using `connectome_banc_dn_outputs.ipynb`. 
 
 
 Figure 2g, left: Same as Figure 2d. See output of cell `Plot empirical CDF of net excitation`.  
@@ -348,17 +348,17 @@ Figure 3a: To plot the neurons with synapses, run `connectome_plot_synapses.ipyn
 Figure 3b: Run `connectome_plot_synapses.ipynb` and query the number of postsynaptic sites (`syn_in`) and presynaptic sites (`syn_out`) relative to the brain's midline. 
 
 
-Figure 3c: Run `p2x2_analysis.ipynb`. In cell `Plot mean time series`, set `parameter_name = "forward_velocity"` or `parameter_name = "angular_velocity"`. 
+Figure 3c: Run `treadmill_p2x2_analysis.ipynb`. In cell `Plot mean time series`, set `parameter_name = "forward_velocity"` or `parameter_name = "angular_velocity"`. 
 
 
-Figure 3d: Run `p2x2_analysis.ipynb`. In cell `Plot trajectories`, set `dataset = 'treadmill_rrn_p2x2.csv'` and `animal_id = 1`.  
+Figure 3d: Run `treadmill_p2x2_analysis.ipynb`. In cell `Plot trajectories`, set `dataset = 'treadmill_rrn_p2x2.csv'` and `animal_id = 1`.  
 
 
-Figure 3e: In `p2x2_analysis.ipynb`, run cells `Compute curvature` and `Plot curvature across animals`.
+Figure 3e: In `treadmill_p2x2_analysis.ipynb`, run cells `Compute curvature` and `Plot curvature across animals`.
 
 
 ## Supplementary Figure 3
-Supplementary Figure 3a: In `p2x2_analysis.ipynb`, run cells `Compute curvature` and `Plot curvature per animal`.
+Supplementary Figure 3a: In `treadmill_p2x2_analysis.ipynb`, run cells `Compute curvature` and `Plot curvature per animal`.
 
 
 Supplementary Figure 3c, left: In `arena_analysis.ipynb`, run cell `Plot mean time course for a specific intensity` with these settings:
@@ -504,7 +504,7 @@ The figure shows 35-105 s.
 
 
 ## Figure 5
-Figure 5a: Run `behavior_transition_analysis.ipynb`. In cell `Plot mean probability`, set `behavior_before = "resting"`, `behavior_before = "grooming"`, or `behavior_before = "flight"`. 
+Figure 5a: Run `treadmill_transition_analysis.ipynb`. In cell `Plot mean probability`, set `behavior_before = "resting"`, `behavior_before = "grooming"`, or `behavior_before = "flight"`. 
 
 
 Figure 5c: Run `gap-crossing_analysis.ipynb`. In cell `Plot probability of behavior per phase`, set `dataset = "gap_empty_cschrimson.csv"`, `dataset = "gap_rrn_cschrimson.csv"`, or `dataset = "gap_mdn_cschrimson.csv"`. 
