@@ -1,15 +1,15 @@
 # Instructions for recreating figures 
 This document describes how to recreate the figures in Dallmann et al. (2026) [https://www.biorxiv.org/content/10.64898/2026.01.04.697356v1]. 
 
-All data should be stored in the parallel folder `../data/`. 
-
-Data generated for this study will be available on Zenodo: [DOI to be added]. Download and extract it into `../data/`.
+Data generated for this study will be available on Zenodo: [DOI to be added]. Download and extract it into the parallel folder `../data/`.
 
 For connectome analyses, we used the datasets FAFB (783), BANC (888), MCNS (1.0), and MANC (1.2.1). Data were downloaded in November 2026 from https://codex.flywire.ai/api/download/. For each dataset, download the files described in `connectome_standardize_datasets.ipynb` and then run the script. It standardizes connectivity data and metadata across datasets, so the same analysis code runs on all of them. It writes `*_connections.csv` and `*_metadata.csv` for each dataset, which should go into `../data/`.  
 
+For notebooks where specific cells are referenced, first run the cells at the top of the notebook that import libraries, define functions, and set general parameters (e.g., `data_dir`, `sampling_rate`). All other notebooks and MATLAB scripts can be run in full.
+
 
 ## Figure 1
-Figure 1d: In `arena_analysis.ipynb`, run cell `Plot mean time course for a specific intensity` with the these settings: 
+Figure 1d: In `arena_analysis.ipynb`, run cell `Plot mean time course for a specific intensity` with these settings: 
 ```
 dataset = "arena_rrn_cschrimson.csv"
 color = "#00AEEF"
@@ -20,7 +20,7 @@ stimulus_duration = 10
 pre_duration = 5 
 post_duration = 5 
 ```
-Run cell again with `dataset = "arena_empty_cschrimson.csv"` and `color = "#000000"`. .
+Run cell again with `dataset = "arena_empty_cschrimson.csv"` and `color = "#000000"`.
 
 
 Figure 1e: In `arena_analysis.ipynb`, run cell `Plot trajectories for a specific intensity` with these settings: 
@@ -132,7 +132,7 @@ animal_sex = ["female"]
 Run cell again with `animal_sex = ["male"]` and `color = "#243E90"`. 
 
 
-Supplementary Figure 1d: In `arena_analysis.ipynb`, run cell `Plot mean of activation per animal and repetition` with these settings:
+Supplementary Figure 1c: In `arena_analysis.ipynb`, run cell `Plot mean of activation per animal and repetition` with these settings:
 ```
 dataset = "arena_rrn_gtacr.csv"
 color = "#00AEEF" 
@@ -144,7 +144,7 @@ stimulus_duration = 10
 Run cell again with `dataset = "arena_empty_gtacr.csv"` and `color = "#000000"`. 
 
 
-Supplementary Figure 1c: In `arena_analysis.ipynb`, run cell `Plot probability histograms` with these settings:
+Supplementary Figure 1d: In `arena_analysis.ipynb`, run cell `Plot probability histograms` with these settings:
 ```
 dataset_1 = "arena_rrn_gtacr.csv"
 dataset_2 = "arena_empty_gtacr.csv"
@@ -152,7 +152,7 @@ colors = ["#00ADEE","#000000"]
 parameter_name = "speed"
 intensity = 1
 ```
-Intensity `1` corresponds to 0.03 mW/mm<sup>2</sup>. Run cell again with intensities `3`, `5`, and `7` for 0.11, 0.18, and 0.26 mW/mm<sup>2</sup>). 
+Intensity `1` corresponds to 0.03 mW/mm<sup>2</sup>. Run cell again with intensities `3`, `5`, and `7` for 0.11, 0.18, and 0.26 mW/mm<sup>2</sup>. 
 
 
 ## Figure 2
@@ -218,6 +218,7 @@ See output of cell `Plot distribution of shared output`. For RRN, set `data_to_p
 
 
 Figure 2f: Same as Figure 2d. See output of cell `Plot all-to-all connectivity matrix`. 
+For the FAFB connectome, the number of output synapses of descending neurons in the brain is adjusted to the total number of output synapses that descending neurons make in the brain and nerve cord, estimated from the BANC dataset using `banc_dn_outputs.ipynb`. 
 
 
 Figure 2g, left: Same as Figure 2d. See output of cell `Plot empirical CDF of net excitation`.  
@@ -226,7 +227,7 @@ Figure 2g, left: Same as Figure 2d. See output of cell `Plot empirical CDF of ne
 Figure 2g, right: Same as Figure 2d. See output of cell `Plot consensus target cell types across connectomes`. 
 
 
-Figure 2h: Run `connectome_dn_neuron_connectivity.ipynb` with these settings:
+Figure 2h: Run `connectome_vnc_interneuron_connectivity.ipynb` with these settings:
 ```
 connectome = 'mcns_v1' 
 syn_thresh = 5
@@ -344,13 +345,13 @@ Supplementary Figure 2i, right: Run `connectome_shortest_path.ipynb`.
 Figure 3a: To plot the neurons with synapses, run `connectome_plot_synapses.ipynb`. To plot the neuropils, run `connectome_plot_neuropils.ipynb`. 
 
 
-Figure 3b: Run `connectome_plot_synapses.ipynb` and query the number of postsynaptic sites (`syn_in`) and presynaptic site (`syn_out`) relative to the brain's midline. 
+Figure 3b: Run `connectome_plot_synapses.ipynb` and query the number of postsynaptic sites (`syn_in`) and presynaptic sites (`syn_out`) relative to the brain's midline. 
 
 
 Figure 3c: Run `p2x2_analysis.ipynb`. In cell `Plot mean time series`, set `parameter_name = "forward_velocity"` or `parameter_name = "angular_velocity"`. 
 
 
-Figure 3d: Run `p2x2_analysis.ipynb`. In cell `Plot virtual path`, set `dataset = 'treadmill_rrn_p2x2.csv'` and `animal_id = 1`.  
+Figure 3d: Run `p2x2_analysis.ipynb`. In cell `Plot trajectories`, set `dataset = 'treadmill_rrn_p2x2.csv'` and `animal_id = 1`.  
 
 
 Figure 3e: In `p2x2_analysis.ipynb`, run cells `Compute curvature` and `Plot curvature across animals`.
@@ -371,10 +372,10 @@ stimulus_duration = 10
 pre_duration = 5 
 post_duration = 5 
 ```
-Run cell again with `parameter_name = "angular_velocity"`. Runs cell again with `experiments = ["bilateral"]` and `color = "#243E90"` and `experiments = ["empty"]` and `color = "#000000"`.
+Run cell again with `parameter_name = "angular_velocity"`. Run cell again with `experiments = ["bilateral"]` and `color = "#243E90"` and `experiments = ["empty"]` and `color = "#000000"`.
 
 
-Supplementary Figure 3b, right: In `arena_analysis.ipynb`, run cell `Plot mean of activation per animal and intensity for SPARC data` with these settings:
+Supplementary Figure 3c, right: In `arena_analysis.ipynb`, run cell `Plot mean of activation per animal and intensity for SPARC data` with these settings:
 ```
 dataset = "arena_rrn_cschrimson.csv"
 parameter_name = "forward_velocity"
@@ -385,7 +386,7 @@ Run cell again with `parameter_name = "angular_velocity"`.
 ## Figure 4
 Figure 4a: Run `ephys_plot_recording.m` with these settings:
 ```
-dataset = `treadmill_ephys_rrn_gfp_walking.mat`;
+dataset = 'treadmill_ephys_rrn_gfp_walking.mat';
 recording = 13;
 ```
 The figure shows 300-333 s. 
@@ -393,14 +394,14 @@ The figure shows 300-333 s.
 
 Figure 4b: Run `ephys_movement_analysis.m` with these settings:
 ```
-dataset = `treadmill_ephys_rrn_gfp_walking.mat`;
+dataset = 'treadmill_ephys_rrn_gfp_walking.mat';
 parameter_name = 'spike_rate';
 ```
 
 
 Figure 4c: Run `ephys_transition_analysis.m` with these settings:
 ```
-dataset = `treadmill_ephys_rrn_gfp_walking.mat`;
+dataset = 'treadmill_ephys_rrn_gfp_walking.mat';
 n_transitions_min = 3;
 transition_type = 'onset';
 parameter_name = 'membrane_potential_smoothed'; 
@@ -413,7 +414,7 @@ baseline_win = 0.5;
 ```
 To plot the spike rate, run script with `parameter_name = 'spike_rate'`.
 
-To plot the speeds, run script with `parameter_source = 'treadmill'` and `subtract_baseline = false`. Set `parameter_name = 'translational_speed'` or `parameter_name = 'rotational_speed'`.  
+To plot the speeds, run script with `parameter_source = 'treadmill'` and `subtract_baseline = false`. Set `parameter_name = 'translational_speed'` or `parameter_name = 'angular_speed'`.  
 
 
 Figure 4d: Run `ephys_cross_correlation.m` with these settings:
@@ -423,7 +424,7 @@ ephys_parameter_name = 'spike_rate';
 treadmill_parameter_name = 'translational_speed'; 
 correlation_window = 3; 
 ```
-Run script again with `treadmill_parameter_name = 'angular_speed'`. 
+Run script again with `treadmill_parameter_name = 'angular_speed'`. The script uses function `ephys_cross_validation_r2.m`.
 
 
 Figure 4e: Run `ephys_speed_analysis.m` with these settings:
@@ -434,7 +435,7 @@ treadmill_parameter_name = 'translational_speed';
 
 Figure 4f: Run `ephys_transition_analysis.m` with these settings: 
 ```
-dataset = `treadmill_ephys_rrn_gfp_pushing.mat`;
+dataset = 'treadmill_ephys_rrn_gfp_pushing.mat';
 n_transitions_min = 3;
 transition_type = 'onset';
 parameter_name = 'membrane_potential_smoothed'; 
@@ -448,7 +449,7 @@ baseline_win = 0.5;
 To plot the spike rate, run script with `parameter_name = 'spike_rate'` and `subtract_baseline = false`. 
 
 
-Figure 4g: Same as Figure 4f, but with `dataset = treadmill_ephys_rrn_gfp_flight.mat`.
+Figure 4g: Same as Figure 4f, but with `dataset = 'treadmill_ephys_rrn_gfp_flight.mat'`.
 
 
 Figure 4h, left: Run `ephys_movement_analysis.m` with these settings:
@@ -457,13 +458,13 @@ dataset = 'treadmill_ephys_rrn_gfp_pushing.mat';
 parameter_name = 'spike_rate';
 ```
 
-Figure 4h, right: Same as Figure 4h left, but with `dataset = treadmill_ephys_rrn_gfp_flight.mat`.
+Figure 4h, right: Same as Figure 4h left, but with `dataset = 'treadmill_ephys_rrn_gfp_flight.mat'`.
 
 
 ## Supplementary Figure 4  
 Supplementary Figure 4a: Run `ephys_plot_recording.m` with these settings:
 ```
-dataset = `treadmill_ephys_rrn_gfp_walking.mat`;
+dataset = 'treadmill_ephys_rrn_gfp_walking.mat';
 recording = 13;
 ```
 The figure shows 1-121 s. 
@@ -483,7 +484,7 @@ speed_parameter = {'translational_speed'};
 n_blocks = 5;
 ephys_shift = 0.1;
 ```
-This compares a state-only model with a state plus translational speed model. To compare the state-only model with a state plus angular speed or state plus translational and angular speed model, run script again with `speed_parameter = {'angular_speed'}` and `speed_parameter = {'translational_speed','angular_speed}`, respectively. 
+This compares a state-only model with a state plus translational speed model. To compare the state-only model with a state plus angular speed or state plus translational and angular speed model, run script again with `speed_parameter = {'angular_speed'}` and `speed_parameter = {'translational_speed','angular_speed'}`, respectively. 
 
 
 Supplementary Figure 4d: Run `ephys_plot_recording.m` with these settings: 
@@ -503,10 +504,10 @@ The figure shows 35-105 s.
 
 
 ## Figure 5
-Figure 5a: Run `behavior_transition_analysis.ipynb`. In cell `Plot mean probility`, set `behavior_before = 'resting'`, `behavior_before = 'grooming'`, or `behavior_before = 'flight'`. 
+Figure 5a: Run `behavior_transition_analysis.ipynb`. In cell `Plot mean probability`, set `behavior_before = 'resting'`, `behavior_before = 'grooming'`, or `behavior_before = 'flight'`. 
 
 
-Figure 5c: Run `gap-crossing_analysis.ipynb`. In cell `Plot probability of behavior per phase`, set `dataset = gap_empty_cschrimson.csv`, `dataset = gap_rrn_cschrimson.csv`, or `gap_mdn_cschrimson.csv`.
+Figure 5c: Run `gap-crossing_analysis.ipynb`. In cell `Plot probability of behavior per phase`, set `dataset = gap_empty_cschrimson.csv`, `dataset = gap_rrn_cschrimson.csv`, or `dataset = gap_mdn_cschrimson.csv`.
 
 
 Figure 5d: Same as Figure 5c. Probability is shown in cell `Compute mean probability to cross during phases 1-3`.
