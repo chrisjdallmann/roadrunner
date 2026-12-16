@@ -23,7 +23,7 @@ Connectome data can be downloaded as described in `../code/README.md`.
 
 ### Variables
 The csv-files contain a combination of the following columns:
-- `experiment`: Indicates the experimental group in which animals have been recorded. In `arena_rrn_cschrimson.csv` and   `arena_empty_cschrimson.csv`, intensities were presented either in descreasing order (`1`) or increasing order (`2`). In `arena_rrn_sparc_cschrimson.csv`, either both (`"bilateral"`), one (`"left"`, `"right"`), or none (`"empty"`) of the RRNs was targeted.
+- `experiment`: Indicates the experimental group in which animals have been recorded. In `arena_rrn_cschrimson.csv` and   `arena_empty_cschrimson.csv`, intensities were presented either in decreasing order (`1`) or increasing order (`2`). In `arena_rrn_sparc_cschrimson.csv`, either both (`"bilateral"`), one (`"left"`, `"right"`), or none (`"empty"`) of the RRNs was targeted.
 - `intensity`: Optogenetic activation intensity in volts. Intensities `1`, `3`, `5`, `7`, `9` correspond to 0.03, 0.11, 0.18, 0.26, 0.33 mW/mm<sup>2</sup>.
 - `animal_id`: Animal identifier.
 - `animal_sex`: Animal sex. 
@@ -77,10 +77,10 @@ The mat-files contain a struct array with one element per recording and a combin
 - `animal_id`: Animal identifier.
 - `trial`: Trial number.
 - `membrane_potential`: Membrane potential in millivolts. 
-- `spike_events`: Detected spike times. 
+- `spike_events`: Indices of detected spikes in `time_ephys`.
 - `spike_rate`: Spike rate in Hz. 
 - `time_ephys`: Time vector for electrophysiology data in seconds. Sampling rate is 20000 Hz. 
-- `movement`: Binary variable indicating whether animal was moving (walking, pushing, or flight).
+- `movement`: Binary variable indicating whether animal was moving (walking, pushing, or flying).
 - `forward_velocity`: Forward velocity in millimeters per second.
 - `lateral_velocity`: Lateral or side-stepping velocity in millimeters per second.
 - `angular_velocity`: Angular velocity in degrees per second. Positive angular velocity corresponds to counterclockwise turning.
