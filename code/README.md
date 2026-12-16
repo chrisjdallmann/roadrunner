@@ -168,7 +168,7 @@ Figure 2b: Run `connectome_brain_convergence.ipynb` with these settings:
 connectome = "fafb_v783"
 syn_thresh = 5
 nt_type_score_thresh = 0.62
-nt_inhibitory_effect = ['GABA','GLUT']
+nt_inhibitory_effect = ["GABA","GLUT"]
 shuffle = False 
 n_iterations = 1 
 source_neurons = "RRN"
@@ -186,13 +186,13 @@ neurons_to_plot = "RRN_BPN"
 
 Figure 2d: Run `connectome_brain_convergence.ipynb` with these settings:
 ```
-connectome = 'fafb_v783'
+connectome = "fafb_v783"
 syn_thresh = 5
 nt_type_score_thresh = 0.62
-nt_inhibitory_effect = ['GABA','GLUT']
+nt_inhibitory_effect = ["GABA","GLUT"]
 shuffle = False 
 n_iterations = 1 
-source_neurons = 'RRN_BPN'
+source_neurons = "RRN_BPN"
 ```
 For the relative outputs of neuron groups, see cell `Plot all-to-all connectivity matrix`.
 For the number of source, intermediate, and target neurons, see cell `Display number of neurons per group`.
@@ -206,13 +206,13 @@ For the number of source, intermediate, and target neurons, see cell `Display nu
 
 Figure 2e: Run `connectome_brain_convergence.ipynb` with these settings:
 ```
-connectome = 'fafb_v783'
+connectome = "fafb_v783"
 syn_thresh = 5
 nt_type_score_thresh = 0.62
-nt_inhibitory_effect = ['GABA','GLUT']
+nt_inhibitory_effect = ["GABA","GLUT"]
 shuffle = True 
 n_iterations = 10000 
-source_neurons = 'RRN_BPN' 
+source_neurons = "RRN_BPN" 
 ```
 See output of cell `Plot distribution of shared output`. For RRN, set `data_to_plot = shared_source_1_output`. For BPN, set `data_to_plot = shared_source_2_output`. Adjust `reference_to_plot` manually. 
 
@@ -229,110 +229,110 @@ Figure 2g, right: Same as Figure 2d. See output of cell `Plot consensus target c
 
 Figure 2h: Run `connectome_vnc_interneuron_connectivity.ipynb` with these settings:
 ```
-connectome = 'mcns_v1' 
+connectome = "mcns_v1" 
 syn_thresh = 5
-source_class = 'consensus_dns'
-target_class = 'consensus_dns'
+source_class = "consensus_dns"
+target_class = "consensus_dns"
 ```
-Use combinations of `consensus_dns` and `turning_dns` as `source_class` and `target_class`. Connection weights are stored in `df`. Run script again with `connectome = 'banc_v888'`. 
+Use combinations of `consensus_dns` and `turning_dns` as `source_class` and `target_class`. Connection weights are stored in `df`. Run script again with `connectome = "banc_v888"`. 
 
 
-Figure 2i: Run `connectome_plot_neurons.ipynb`. Set `neurons_to_plot = "DN_leg_cluster"` or `neurons_to_plot = "DN_Tct_cluster"`. For images of the brain, set `connectome = 'fafb_v783'`. For images of the VNC, set `connectome = 'manc_v121'`. Querying MANC skeletons requires an authentication token from https://neuprint.janelia.org/account (enter your token in cell `Get neuron meshes and neuropil mesh`).
+Figure 2i: Run `connectome_plot_neurons.ipynb`. Set `neurons_to_plot = "DN_leg_cluster"` or `neurons_to_plot = "DN_Tct_cluster"`. For images of the brain, set `connectome = "fafb_v783"`. For images of the VNC, set `connectome = "manc_v121"`. Querying MANC skeletons requires an authentication token from https://neuprint.janelia.org/account (enter your token in cell `Get neuron meshes and neuropil mesh`).
 
 
 ## Supplementary Figure 2
 Supplementary Figure 2a: Run `connectome_brain_convergence.ipynb` with these settings:
 ```
-connectome = 'banc_v888'
+connectome = "banc_v888"
 syn_thresh = 5
 nt_type_score_thresh = 0.62
-nt_inhibitory_effect = ['GABA','GLUT']
+nt_inhibitory_effect = ["GABA","GLUT"]
 shuffle = True 
 n_iterations = 10000 
-source_neurons = 'RRN_BPN' 
+source_neurons = "RRN_BPN" 
 ```
-See output of cell `Plot distribution of shared output`. For RRN, set `data_to_plot = shared_source_1_output`. For BPN, set `data_to_plot = shared_source_2_output`. Adjust `reference_to_plot` manually. Run script again for `connectome = 'mcns_v1'`.
+See output of cell `Plot distribution of shared output`. For RRN, set `data_to_plot = shared_source_1_output`. For BPN, set `data_to_plot = shared_source_2_output`. Adjust `reference_to_plot` manually. Run script again for `connectome = "mcns_v1"`.
 
 
 Supplementary Figure 2b: Run `connectome_brain_convergence.ipynb` with these settings:
 ```
-connectome = 'banc_v888'
+connectome = "banc_v888"
 syn_thresh = 5
 nt_type_score_thresh = 0.62
-nt_inhibitory_effect = ['GABA','GLUT']
+nt_inhibitory_effect = ["GABA","GLUT"]
 shuffle = False
 n_iterations = 1 
-source_neurons = 'RRN_BPN' 
+source_neurons = "RRN_BPN" 
 ```
-See output of cell `Plot all-to-all connectivity matrix`. Run script again with `connectome = 'mcns_v1'`.
+See output of cell `Plot all-to-all connectivity matrix`. Run script again with `connectome = "mcns_v1"`.
 
 
 Supplementary Figure 2c:  Run `connectome_brain_convergence.ipynb` with these settings:
 ```
-connectome = 'fafb_v783'
+connectome = "fafb_v783"
 syn_thresh = 5
 nt_type_score_thresh = 0.62
-nt_inhibitory_effect = ['GABA','GLUT']
+nt_inhibitory_effect = ["GABA","GLUT"]
 shuffle = False
 n_iterations = 1 
-source_neurons = 'RRN_BPN' 
+source_neurons = "RRN_BPN" 
 ```
-See output of cell `Plot distribution of neuron classes or neurotransmitters for intermediate neurons`. To plot super classes, set `category = "super_class"`. To plot neurotransmitters, set `category = "nt_type"`. Run script again with `connectome = 'banc_v888'` and `connectome = 'mcns_v1'`.
+See output of cell `Plot distribution of neuron classes or neurotransmitters for intermediate neurons`. To plot super classes, set `category = "super_class"`. To plot neurotransmitters, set `category = "nt_type"`. Run script again with `connectome = "banc_v888"` and `connectome = "mcns_v1"`.
 
 
 Supplementary Figure 2d: Run `connectome_brain_convergence.ipynb` with these settings:
 ```
-connectome = 'banc_v888'
+connectome = "banc_v888"
 syn_thresh = 5
 nt_type_score_thresh = 0.62
-nt_inhibitory_effect = ['GABA','GLUT']
+nt_inhibitory_effect = ["GABA","GLUT"]
 shuffle = False
 n_iterations = 1 
-source_neurons = 'RRN_BPN' 
+source_neurons = "RRN_BPN" 
 ```
-See output of cell `Plot empirical CDF of net excitation`. Run script again with `connectome = 'mcns_v1'`.
+See output of cell `Plot empirical CDF of net excitation`. Run script again with `connectome = "mcns_v1"`.
 
 
 Supplementary Figure 2e, left: Run `connectome_vnc_neuropil_connectivity.ipynb` with these settings:
 ```
-connectome = 'manc_v121'
+connectome = "manc_v121"
 syn_thresh = 5
 ```
-Run script again with `connectome = 'banc_v888'` and `connectome = 'mcns_v1'`.
+Run script again with `connectome = 'banc_v888'` and `connectome = "mcns_v1"`.
 
 
 Supplementary Figure 2e, right: Run `connectome_vnc_premotor_connectivity.ipynb` with these settings:
 ```
-connectome = 'manc_v121'
+connectome = "manc_v121"
 syn_thresh = 5
 ```
-Run script again with `connectome = 'banc_v888'` and `connectome = 'mcns_v1'`.
+Run script again with `connectome = "banc_v888"` and `connectome = "mcns_v1"`.
 
 
 Supplementary Figure 2f: Run `connectome_vnc_premotor_convergence.ipynb` with these settings:
 ```
-connectome = 'manc_v121'
+connectome = "manc_v121"
 syn_thresh = 5
 ```
-Run script again with `connectome = 'banc_v888'` and `connectome = 'mcns_v1'`.
+Run script again with `connectome = "banc_v888"` and `connectome = "mcns_v1"`.
 
 
 Supplementary Figure 2g: Run `connectome_vnc_interneuron_connectivity.ipynb` with these settings:
 ```
-connectome = 'mcns_v1' 
+connectome = "mcns_v1" 
 syn_thresh = 5
-source_class = 'consensus_dns'
-target_class = 'vnc_ins'
+source_class = "consensus_dns"
+target_class = "vnc_ins"
 ```
-Connection weights are stored in `df`. Run script again with `connectome = 'banc_v888'`. 
+Connection weights are stored in `df`. Run script again with `connectome = "banc_v888"`. 
 
 
 Supplementary Figure 2h: Run `connectome_brain_inputs.ipynb` with these settings:
 ```
-connectome = 'fafb_v783' 
+connectome = "fafb_v783" 
 syn_thresh = 5
 ```
-Run script again with `connectome = 'banc_v888'` and `connectome = 'mcns_v1'`.
+Run script again with `connectome = "banc_v888"` and `connectome = "mcns_v1"`.
 
 
 Supplementary Figure 2i, left: Run `connectome_graph_traversal.ipynb`.
@@ -504,10 +504,10 @@ The figure shows 35-105 s.
 
 
 ## Figure 5
-Figure 5a: Run `behavior_transition_analysis.ipynb`. In cell `Plot mean probability`, set `behavior_before = 'resting'`, `behavior_before = 'grooming'`, or `behavior_before = 'flight'`. 
+Figure 5a: Run `behavior_transition_analysis.ipynb`. In cell `Plot mean probability`, set `behavior_before = "resting"`, `behavior_before = "grooming"`, or `behavior_before = "flight"`. 
 
 
-Figure 5c: Run `gap-crossing_analysis.ipynb`. In cell `Plot probability of behavior per phase`, set `dataset = gap_empty_cschrimson.csv`, `dataset = gap_rrn_cschrimson.csv`, or `dataset = gap_mdn_cschrimson.csv`.
+Figure 5c: Run `gap-crossing_analysis.ipynb`. In cell `Plot probability of behavior per phase`, set `dataset = "gap_empty_cschrimson.csv"`, `dataset = "gap_rrn_cschrimson.csv"`, or `dataset = "gap_mdn_cschrimson.csv"`.
 
 
 Figure 5d: Same as Figure 5c. Probability is shown in cell `Compute mean probability to cross during phases 1-3`.
