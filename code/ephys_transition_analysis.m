@@ -1,7 +1,11 @@
 % EPHYS_TRANSITION_ANALYSIS.m aligns electrophysiology and treadmill data to movement onset or offset 
 % 
 % Files required: 
-%    data.mat
+%    treadmill_ephys_*.mat
+% 
+% Toolboxes required:
+%    Curve Fitting Toolbox
+%    Statistics and Machine Learning Toolbox
 
 % Author: Chris J. Dallmann 
 % Affiliation: University of Wuerzburg
@@ -13,19 +17,19 @@ clear
 clc
 
 % Settings 
-dataset = 'treadmill_ephys_rrn_gfp_flight.mat';
+dataset = 'treadmill_ephys_rrn_gfp_walking.mat';
 n_transitions_min = 3;
 transition_type = 'onset';
-parameter_name = 'spike_rate'; 
-parameter_source = 'ephys'; % 'ephys', 'treadmill'
+parameter_name = 'angular_speed'; 
+parameter_source = 'treadmill'; % 'ephys', 'treadmill'
 pre_window = 1; % Seconds
-post_window = 5; % Seconds
+post_window = 1; % Seconds
 plot_type = 'time_series'; % 'mean', 'time_series'
 subtract_baseline = false;
 baseline_win = 0.5; % Seconds, from beginning of pre_window
 
 % Load data
-load(fullfile('..','data',dataset))
+%load(fullfile('..','data',dataset))
 
 % Initialize variables
 sampling_rate_ephys = 20000; % Hz 
@@ -84,7 +88,7 @@ for n_animal = 1:numel(unique_animal_ids)
             transition_window_start = transition_indices(transition) - pre_window*sampling_rate_ephys;
             transition_window_end = transition_indices(transition) + post_window*sampling_rate_ephys;
             
-            if (transition_window_start < 0) ...
+            if (transition_window_start < 1) ...
                     || (transition_window_end > n_frames) ...
                     || any(other_indices >= transition_window_start & other_indices <= transition_window_end)
     
@@ -127,7 +131,7 @@ for n_animal = 1:numel(unique_animal_ids)
     % Store animal data 
     if size(parameter_animal,2) >= n_transitions_min   
         % Display number of transitions 
-        display(['Animal ',num2str(animal_id),': ',num2str(size(parameter_animal,2)), ' trials'])
+        disp(['Animal ',num2str(animal_id),': ',num2str(size(parameter_animal,2)), ' trials'])
 
         if strcmp(parameter_name,'spike_events')
             parameter_all = [parameter_all, parameter_animal];
@@ -148,7 +152,6 @@ if strcmp(plot_type,'mean')
         else
             sampling_rate = sampling_rate_treadmill;
         end
-
         mean_before = [mean_before; mean(parameter_all(1:pre_window*sampling_rate-1,animal_index))];
         mean_after = [mean_after; mean(parameter_all(pre_window*sampling_rate:end,animal_index))];
     end
@@ -182,8 +185,8 @@ if strcmp(plot_type,'time_series')
     else    
         plot(time, parameter_all, 'color', [.7,.7,.7])
         plot(time, mean(parameter_all,2), 'k')
-        plot(time, mean(parameter_all,2) + std(parameter_all,0,2)/sqrt(numel(data)), 'k')
-        plot(time, mean(parameter_all,2) - std(parameter_all,0,2)/sqrt(numel(data)), 'k')
+        plot(time, mean(parameter_all,2) + std(parameter_all,0,2)/sqrt(size(parameter_all,2)), 'k')
+        plot(time, mean(parameter_all,2) - std(parameter_all,0,2)/sqrt(size(parameter_all,2)), 'k')
         plot([0,0], [min(min(parameter_all))-1, max(max(parameter_all))+1], 'k')
     end
     hold off
