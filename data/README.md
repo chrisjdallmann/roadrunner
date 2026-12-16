@@ -1,7 +1,7 @@
 # Description of the data and file structure
 The dataset generated for Dallmann et al. (2026) contains behavioral and electrophysiological data from adult _Drosophila melanogaster_.  
 
-The data will be available for download from Zenodo. 
+Data generated for this study will be available on Zenodo: [DOI to be added].
 
 
 ## Optogenetic activation and silencing data 
