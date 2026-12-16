@@ -1,7 +1,10 @@
 % EPHYS_MODEL.m computes linear regression models between electrophysiology and treadmill data 
 % 
 % Files required: 
-%    data.mat
+%    treadmill_ephys_*.mat
+%
+% Toolboxes required:
+%    Statistics and Machine Learning Toolbox
 
 % Author: Chris J. Dallmann 
 % Affiliation: University of Wuerzburg
@@ -9,7 +12,7 @@
 
 % ------------- BEGIN CODE -------------
 
-%clear
+clear
 clc
 
 % Settings
@@ -102,7 +105,7 @@ end
 diff_r2 = r2_full-r2_state;
 
 % Wilcoxon signed rank test
-[p,h,stats] = signrank(diff_r2);
+[p,h,stats] = signrank(diff_r2)
 
 % Plot data
 figure

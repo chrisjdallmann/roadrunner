@@ -1,7 +1,11 @@
 % EPHYS_CROSS_CORRELATION.m computes the cross-correlation between electrophysiology and treadmill data 
 % 
 % Files required: 
-%    data.mat
+%    treadmill_ephys_*.mat
+% 
+% Toolboxes required:
+%    Curve Fitting Toolbox
+%    Statistics and Machine Learning Toolbox
 
 % Author: Chris J. Dallmann 
 % Affiliation: University of Wuerzburg

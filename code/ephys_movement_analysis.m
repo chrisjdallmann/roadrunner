@@ -1,7 +1,11 @@
 % EPHYS_MOVEMENT_ANALYSIS.m compares electrophysiology data for moving and non-moving animals
 % 
 % Files required: 
-%    data.mat
+%    treadmill_ephys_*.mat
+%
+% Toolboxes required:
+%    Curve Fitting Toolbox
+%    Statistics and Machine Learning Toolbox
 
 % Author: Chris J. Dallmann 
 % Affiliation: University of Wuerzburg
@@ -78,8 +82,8 @@ grid on
 
 % Display mean of means and sem
 disp(['N = ', num2str(numel(unique(animal_ids)))])
-disp(['Moving: ', num2str(mean(parameter_moving)), ' +- ', num2str(std(parameter_moving)/sqrt(numel(parameter_moving))), ' Hz']) 
-disp(['Not moving: ', num2str(mean(parameter_not_moving)), ' +- ', num2str(std(parameter_not_moving)/sqrt(numel(parameter_not_moving))), ' Hz']) 
+disp(['Moving: ', num2str(mean(parameter_moving)), ' +- ', num2str(std(parameter_moving)/sqrt(numel(parameter_moving)))]) 
+disp(['Not moving: ', num2str(mean(parameter_not_moving)), ' +- ', num2str(std(parameter_not_moving)/sqrt(numel(parameter_not_moving)))]) 
 
 % Compute statistics
-[p, h, stats] = signrank(parameter_not_moving,parameter_moving);
+[p, h, stats] = signrank(parameter_not_moving,parameter_moving)

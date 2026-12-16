@@ -1,7 +1,10 @@
 % EPHYS_SPEED_ANALYSIS.m computes speed distributions and pools spike rate for lower and upper percentiles  
 % 
 % Files required: 
-%    data.mat
+%    treadmill_ephys_*.mat
+%
+% Toolboxes required:
+%    Statistics and Machine Learning Toolbox
 
 % Author: Chris J. Dallmann 
 % Affiliation: University of Wuerzburg
@@ -132,4 +135,4 @@ set(gca, 'Color', 'none', 'xtick', 0:1, 'xticklabel', {'slower','faster'})
 grid on
 
 % Compute statistics
-[p, h, stats] = signrank(lower_spike_rate,upper_spike_rate);
+[p, h, stats] = signrank(lower_spike_rate,upper_spike_rate)

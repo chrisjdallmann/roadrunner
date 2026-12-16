@@ -1,7 +1,7 @@
 % EPHYS_PLOT_RECORDING.m plots electrophysiology and treadmill data of a specific recording 
 % 
 % Files required: 
-%    data.mat
+%    treadmill_ephys_*.mat
 
 % Author: Chris J. Dallmann 
 % Affiliation: University of Wuerzburg
@@ -83,7 +83,7 @@ if contains(dataset,'walking')
     s5 = subplot(n_panels,1,5);
     plot(data(recording).time_treadmill, data(recording).angular_speed, 'k')
     set(gca,'Color','none','ylim',[-.5, max(data(recording).angular_speed)+10])
-    ylabel('Angular speed (mm/s)')
+    ylabel('Angular speed (deg/s)')
     set(gca,'Color','none')
     xlabel('Time (s)')
     grid on
