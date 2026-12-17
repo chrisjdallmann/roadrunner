@@ -237,7 +237,7 @@ target_class = "consensus_dns"
 Use combinations of `consensus_dns` and `turning_dns` as `source_class` and `target_class`. Connection weights are stored in `df`. Run script again with `connectome = "banc_v888"`. 
 
 
-Figure 2i: Run `connectome_plot_neurons.ipynb`. Set `neurons_to_plot = "DN_leg_cluster"` or `neurons_to_plot = "DN_Tct_cluster"`. For images of the brain, set `connectome = "fafb_v783"`. For images of the VNC, set `connectome = "manc_v121"`. Querying MANC skeletons requires an authentication token from https://neuprint.janelia.org/account (enter your token in cell `Settings`).
+Figure 2i: Run `connectome_plot_neurons.ipynb`. Set `neurons_to_plot = "DN_leg_cluster"` or `neurons_to_plot = "DN_Tct_cluster"`. For images of the brain, set `connectome = "fafb_v783"`. For images of the VNC, set `connectome = "manc_v121"`. Querying MANC data requires an authentication token from https://neuprint.janelia.org/account (enter your token in cell `Settings`).
 
 
 ## Supplementary Figure 2
@@ -345,7 +345,7 @@ Supplementary Figure 2i, right: Run `connectome_shortest_path.ipynb`.
 Figure 3a: To plot the neurons with synapses, run `connectome_plot_synapses.ipynb`. To plot the neuropils, run `connectome_plot_neuropils.ipynb`. 
 
 
-Figure 3b: Run `connectome_plot_synapses.ipynb` and query the number of postsynaptic sites (`syn_in`) and presynaptic sites (`syn_out`) relative to the brain's midline. 
+Figure 3b: Run `connectome_plot_synapses.ipynb` and query the number of postsynaptic sites (`syn_in`) and presynaptic sites (`syn_out`) relative to the brain's midline. Querying MCNS data requires an authentication token from https://neuprint.janelia.org/account (enter your token in cell `Settings`).
 
 
 Figure 3c: Run `treadmill_p2x2_analysis.ipynb`. In cell `Plot mean time series`, set `parameter_name = "forward_velocity"` or `parameter_name = "angular_velocity"`. 
