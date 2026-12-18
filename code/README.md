@@ -87,8 +87,7 @@ Run cell again with `dataset = "arena_empty_gtacr.csv"` and `color = "#000000"`.
 
 Figure 1l: In `arena_analysis.ipynb`, run cell `Plot probability histograms` with these settings:
 ```
-dataset_1 = "arena_rrn_gtacr.csv"
-dataset_2 = "arena_empty_gtacr.csv"
+datasets = ["arena_rrn_gtacr.csv", "arena_empty_gtacr.csv"]
 colors = ["#00ADEE","#000000"]
 parameter_name = "speed"
 intensity = 9
@@ -98,9 +97,8 @@ Intensity `9` corresponds to 0.33 mW/mm<sup>2</sup>.
 
 Figure 1m: In `arena_analysis.ipynb`, run cell `Plot cumulative probability` with these settings:
 ```
-dataset_1 = "arena_rrn_gtacr.csv" 
-dataset_2 = "arena_empty_gtacr.csv"
-colors = ["#00ADEE","#000000"]
+datasets = ["arena_rrn_gtacr.csv", "arena_empty_gtacr.csv"]
+colors = ["#00ADEE", "#000000"]
 parameter_name = "speed"
 intensity = 9 
 threshold = 1
@@ -146,8 +144,7 @@ Run cell again with `dataset = "arena_empty_gtacr.csv"` and `color = "#000000"`.
 
 Supplementary Figure 1d: In `arena_analysis.ipynb`, run cell `Plot probability histograms` with these settings:
 ```
-dataset_1 = "arena_rrn_gtacr.csv"
-dataset_2 = "arena_empty_gtacr.csv"
+datasets = ["arena_rrn_gtacr.csv", "arena_empty_gtacr.csv"]
 colors = ["#00ADEE","#000000"]
 parameter_name = "speed"
 intensity = 1
@@ -378,7 +375,9 @@ Run cell again with `parameter_name = "angular_velocity"`. Run cell again with `
 Supplementary Figure 3c, right: In `arena_analysis.ipynb`, run cell `Plot mean of activation per animal and intensity for SPARC data` with these settings:
 ```
 dataset = "arena_rrn_cschrimson.csv"
+colors = ["#243E90", "#00AEEF", "#000000"] 
 parameter_name = "forward_velocity"
+
 ```
 Run cell again with `parameter_name = "angular_velocity"`. 
 
