@@ -70,6 +70,7 @@ Figure 1i-j: In `treadmill_walking_initiation_analysis.ipynb`, first run cell `C
 ```
 dataset = "treadmill_rrn_cschrimson_walking_initiation.csv"
 color = "#00AEEF"
+tolerance = 1 
 ```
 Then run cell `Plot latencies` (Fig. 1i) and cell `Plot probability of legs to swing first` (Fig. 1j).
 Run cells again with `dataset = "treadmill_rrn_cschrimson_walking_initiation_control.csv"` and `color = "#000000"`.
@@ -345,7 +346,7 @@ Figure 3a: To plot the neurons with synapses, run `connectome_plot_synapses.ipyn
 Figure 3b: Run `connectome_plot_synapses.ipynb` and query the number of postsynaptic sites (`syn_in`) and presynaptic sites (`syn_out`) relative to the brain's midline. Querying MCNS data requires an authentication token from https://neuprint.janelia.org/account (enter your token in cell `Settings`).
 
 
-Figure 3c: Run `treadmill_p2x2_analysis.ipynb`. In cell `Plot mean time series`, set `parameter_name = "forward_velocity"` or `parameter_name = "angular_velocity"`. 
+Figure 3c: Run `treadmill_p2x2_analysis.ipynb`. In cell `Plot mean time series`, set `parameter_name = "forward_velocity"` and `ylim = [-1,3]` or `parameter_name = "angular_velocity"` and `ylim = [-30,30]`. 
 
 
 Figure 3d: Run `treadmill_p2x2_analysis.ipynb`. In cell `Plot trajectories`, set `dataset = 'treadmill_rrn_p2x2.csv'` and `animal_id = 1`.  
