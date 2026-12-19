@@ -40,7 +40,7 @@ The csv-files contain a combination of the following columns:
 - `resting`: Binary variable indicating whether animal was resting. 
 - `walking`: Binary variable indicating whether animal was walking.  
 - `grooming`: Binary variable indicating whether animal was grooming.  
-- `flying`: Binary variable indicating whether animal was flying. 
+- `flight`: Binary variable indicating whether animal was flying. 
 - `other`: Binary variable indicating whether animal was performing movements other than walking, grooming, or flying.  
 - `swing_L1`, `swing_L2`, `swing_L3`, `swing_R1`, `swing_R2`, `swing_R3`: Binary variable indicating whether left (L) or right (R) front (1), middle (2), or hind (3) leg was in swing.  
 
